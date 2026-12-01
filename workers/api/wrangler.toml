@@ -1,0 +1,20 @@
+name = "solana-long-tail-radar-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-02"
+workers_dev = true
+
+# Key lives ONLY as a Worker secret — never in the repo, never in the SPA:
+#   wrangler secret put COINGECKO_API_KEY
+# Without a key the Worker falls back to the keyless demo endpoints
+# (new_pools works keyless); keyed endpoints return 401 and are skipped.
+
+[[kv_namespaces]]
+binding = "RADAR_KV"
+# TODO (3 Dec milestone): create the namespace and paste its real id:
+#   wrangler kv namespace create RADAR_KV
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[triggers]
+# Poll CoinGecko every 2 minutes — ~720 polls/day, far under the
+# Analyst allowance (500k credits/month).
+crons = ["*/2 * * * *"]
